@@ -1,0 +1,49 @@
+# AI 辅助生成：配置项需由负责人按实际环境复核，真实密钥不得写入本文件。
+spring:
+  application:
+    name: campus-culture-shop
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/campus_shop?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USERNAME:campus_app}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  thymeleaf:
+    cache: false
+  servlet:
+    session:
+      timeout: 60m
+      cookie:
+        http-only: true
+        same-site: lax
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:465}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          timeout: 8000
+          connectiontimeout: 8000
+          writetimeout: 8000
+
+server:
+  port: ${SERVER_PORT:8080}
+
+shop:
+  mail:
+    from: ${MAIL_FROM:${MAIL_USERNAME:}}
+  demo:
+    enabled: ${DEMO_ENABLED:false}
+    admin-password: ${ADMIN_PASSWORD:}
+    user-password: ${DEMO_USER_PASSWORD:}
+
+logging:
+  level:
+    root: info
