@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>编辑商品</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: nav}"></div><div th:replace="~{fragments :: adminNav}"></div>
+<main class="container narrow"><section class="card"><p class="eyebrow">PRODUCT EDITOR</p><h1 th:text="${product.id == null ? '添加商品' : '修改商品'}"></h1><form th:action="@{/admin/products/save(id=${product.id})}" th:object="${product}" method="post" class="form"><label>商品名称<input th:field="*{name}" maxlength="100" required></label><label>分类<input th:field="*{category}" maxlength="50" placeholder="文具／生活用品／文创周边" required></label><label>价格（元）<input type="number" th:field="*{price}" min="0.01" step="0.01" required></label><label>库存<input type="number" th:field="*{stock}" min="0" required></label><label>图片路径<input th:field="*{imageUrl}" placeholder="/images/products/default.svg"></label><label>商品介绍<textarea th:field="*{description}" rows="5" maxlength="1000" required></textarea></label><button class="button primary" type="submit">保存</button><a class="button" th:href="@{/admin/products}">取消</a></form></section></main>
+</body></html>

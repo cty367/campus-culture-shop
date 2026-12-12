@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>客户管理</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: nav}"></div><div th:replace="~{fragments :: adminNav}"></div>
+<main class="container wide"><p class="eyebrow">CUSTOMERS</p><h1>客户管理</h1><div class="table-wrap"><table><thead><tr><th>ID</th><th>用户名</th><th>邮箱</th><th>角色</th><th>注册时间</th><th>状态</th><th>操作</th></tr></thead><tbody><tr th:each="user : ${users}"><td th:text="${user.id}"></td><td th:text="${user.username}"></td><td th:text="${user.email}"></td><td th:text="${user.role.name() == 'ADMIN' ? '管理员' : '顾客'}"></td><td th:text="${#temporals.format(user.createdAt, 'yyyy-MM-dd HH:mm')}"></td><td th:text="${user.enabled ? '正常' : '已停用'}"></td><td class="actions"><a th:href="@{/admin/users/{id}(id=${user.id})}">行为日志</a><form th:if="${user.role.name() == 'CUSTOMER'}" th:action="@{/admin/users/{id}/enabled(id=${user.id})}" method="post"><input type="hidden" name="enabled" th:value="${!user.enabled}"><button class="link-button" type="submit" th:text="${user.enabled ? '停用' : '启用'}"></button></form></td></tr></tbody></table></div></main>
+</body></html>

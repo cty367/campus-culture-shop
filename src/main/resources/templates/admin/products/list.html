@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商品管理</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: nav}"></div><div th:replace="~{fragments :: adminNav}"></div>
+<main class="container wide"><div class="section-title"><div><p class="eyebrow">CATALOG</p><h1>商品管理</h1></div><a class="button primary" th:href="@{/admin/products/new}">添加商品</a></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>名称</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>操作</th></tr></thead><tbody><tr th:each="product : ${products}"><td th:text="${product.id}"></td><td th:text="${product.name}"></td><td th:text="${product.category}"></td><td th:text="|￥${product.price}|"></td><td th:text="${product.stock}"></td><td th:text="${product.active ? '已上架' : '已下架'}"></td><td class="actions"><a th:href="@{/admin/products/{id}/edit(id=${product.id})}">修改</a><form th:action="@{/admin/products/{id}/toggle(id=${product.id})}" method="post"><button class="link-button" type="submit" th:text="${product.active ? '下架' : '上架'}"></button></form><form th:action="@{/admin/products/{id}/delete(id=${product.id})}" method="post" onsubmit="return confirm('确定删除该商品吗？历史订单仍会保留。')"><button class="link-button danger" type="submit">删除</button></form></td></tr></tbody></table></div>
+</main></body></html>

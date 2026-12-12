@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>客户行为日志</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: nav}"></div><div th:replace="~{fragments :: adminNav}"></div>
+<main class="container wide"><a th:href="@{/admin/users}">← 返回客户管理</a><p class="eyebrow">ACTIVITY LOG</p><h1 th:text="|${customer.username} 的行为日志|"></h1><p class="muted" th:text="|邮箱：${customer.email}|"></p><p th:if="${#lists.isEmpty(logs)}" class="empty">暂无行为日志。</p><div th:if="${!#lists.isEmpty(logs)}" class="table-wrap"><table><thead><tr><th>时间</th><th>行为</th><th>关联商品</th><th>详情</th></tr></thead><tbody><tr th:each="log : ${logs}"><td th:text="${#temporals.format(log.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></td><td><span class="status" th:text="${log.action.label}"></span></td><td th:text="${log.product == null ? '—' : log.product.name}"></td><td th:text="${log.detail}"></td></tr></tbody></table></div></main>
+</body></html>

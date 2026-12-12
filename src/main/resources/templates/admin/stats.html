@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售统计</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: nav}"></div><div th:replace="~{fragments :: adminNav}"></div>
+<main class="container wide"><p class="eyebrow">SALES REPORT</p><h1>销售统计报表</h1><p class="muted">统计已付款、已发货和已完成订单；取消订单不计入销售额。</p>
+<section class="stats-grid"><div class="stat-card"><span>有效订单</span><strong th:text="${stats.orderCount}"></strong><small>笔</small></div><div class="stat-card"><span>销售总额</span><strong th:text="|￥${stats.revenue}|"></strong></div><div class="stat-card"><span>售出商品</span><strong th:text="${stats.units}"></strong><small>件</small></div></section>
+<section class="report-section"><h2>按日期统计</h2><p th:if="${#lists.isEmpty(stats.daily)}" class="empty">暂无销售数据。</p><div th:if="${!#lists.isEmpty(stats.daily)}" class="table-wrap"><table><thead><tr><th>付款日期</th><th>订单数</th><th>销售额</th></tr></thead><tbody><tr th:each="row : ${stats.daily}"><td th:text="${row.date}"></td><td th:text="${row.orderCount}"></td><td th:text="|￥${row.revenue}|"></td></tr></tbody></table></div></section>
+<section class="report-section"><h2>按商品统计</h2><p th:if="${#lists.isEmpty(stats.products)}" class="empty">暂无商品销售数据。</p><div th:if="${!#lists.isEmpty(stats.products)}" class="table-wrap"><table><thead><tr><th>商品</th><th>销量</th><th>销售额</th></tr></thead><tbody><tr th:each="row : ${stats.products}"><td th:text="${row.name}"></td><td th:text="${row.quantity}"></td><td th:text="|￥${row.revenue}|"></td></tr></tbody></table></div></section>
+</main></body></html>
