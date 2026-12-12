@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>注册 - 校园文创商城</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="container narrow">
+    <section class="card">
+        <p class="eyebrow">JOIN CAMPUS</p><h1>创建账号</h1>
+        <p class="muted">邮箱用于接收订单发货通知，请填写真实邮箱。</p>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+        <form th:action="@{/register}" method="post" class="form">
+            <label>用户名<input name="username" th:value="${username}" minlength="3" maxlength="20" required></label>
+            <label>电子邮箱<input type="email" name="email" th:value="${email}" required></label>
+            <label>密码<input type="password" name="password" minlength="6" maxlength="72" required></label>
+            <label>确认密码<input type="password" name="confirmPassword" minlength="6" maxlength="72" required></label>
+            <button class="button primary" type="submit">注册并登录</button>
+        </form>
+        <p>已有账号？<a th:href="@{/login}">返回登录</a></p>
+    </section>
+</main>
+</body></html>

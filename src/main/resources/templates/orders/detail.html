@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>订单详情 - 校园文创商城</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="container"><a th:href="@{/orders}">← 返回订单列表</a><div class="order-head"><div><p class="eyebrow">ORDER DETAIL</p><h1 th:text="|订单 ${order.orderNo}|"></h1></div><span class="status" th:text="${order.status.label}"></span></div>
+    <section class="card order-meta"><p>下单时间：<span th:text="${#temporals.format(order.createdAt, 'yyyy-MM-dd HH:mm')}"></span></p><p>收货人：<span th:text="${order.receiverName}"></span>　<span th:text="${order.receiverPhone}"></span></p><p>收货地址：<span th:text="${order.address}"></span></p></section>
+    <div class="table-wrap"><table><thead><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr></thead><tbody><tr th:each="item : ${order.items}"><td th:text="${item.productName}"></td><td th:text="|￥${item.unitPrice}|"></td><td th:text="${item.quantity}"></td><td th:text="|￥${item.subtotal}|"></td></tr></tbody></table></div>
+    <div class="total-line"><span>订单总额</span><strong class="price large" th:text="|￥${order.totalAmount}|"></strong></div>
+    <div class="actions"><form th:if="${order.status.name() == 'PENDING_PAYMENT'}" th:action="@{/orders/{id}/pay(id=${order.id})}" method="post"><button class="button primary" type="submit">模拟支付</button></form><form th:if="${order.status.name() == 'PENDING_PAYMENT'}" th:action="@{/orders/{id}/cancel(id=${order.id})}" method="post"><button class="button" type="submit">取消订单</button></form><form th:if="${order.status.name() == 'SHIPPED'}" th:action="@{/orders/{id}/confirm(id=${order.id})}" method="post"><button class="button primary" type="submit">确认收货</button></form></div>
+    <p class="muted" th:if="${order.status.name() == 'PENDING_PAYMENT'}">本项目使用模拟支付，不发生真实资金交易。</p>
+</main>
+</body></html>

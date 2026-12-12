@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 - 校园文创商城</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="container narrow">
+    <section class="card">
+        <p class="eyebrow">WELCOME BACK</p><h1>登录账号</h1>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+        <form th:action="@{/login}" method="post" class="form">
+            <label>用户名<input name="username" th:value="${username}" required autofocus></label>
+            <label>密码<input type="password" name="password" required></label>
+            <button class="button primary" type="submit">登录</button>
+        </form>
+        <p>还没有账号？<a th:href="@{/register}">立即注册</a></p>
+    </section>
+</main>
+</body></html>

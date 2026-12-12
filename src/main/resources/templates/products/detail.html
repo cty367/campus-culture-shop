@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title th:text="|${product.name} - 校园文创商城|"></title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="container">
+    <a th:href="@{/products}">← 返回商品列表</a>
+    <section class="detail-layout">
+        <div class="detail-image-wrap"><img class="detail-image" th:src="${product.imageUrl}" th:alt="${product.name}"></div>
+        <div class="detail-info"><span class="tag" th:text="${product.category}"></span><h1 th:text="${product.name}"></h1><p class="detail-description" th:text="${product.description}"></p><p class="price large" th:text="|￥${product.price}|"></p><p th:text="|当前库存：${product.stock} 件|"></p>
+            <form th:if="${sessionUser != null and product.stock > 0}" th:action="@{/cart/add}" method="post" class="add-form"><input type="hidden" name="productId" th:value="${product.id}"><label>数量<input type="number" name="quantity" value="1" min="1" th:max="${product.stock}"></label><button class="button primary" type="submit">加入购物车</button></form>
+            <a class="button primary" th:if="${sessionUser == null}" th:href="@{/login}">登录后购买</a>
+            <p class="muted" th:if="${product.stock == 0}">暂时售罄</p>
+        </div>
+    </section>
+</main>
+</body></html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的订单 - 校园文创商城</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="container"><p class="eyebrow">ORDER HISTORY</p><h1>我的订单</h1>
+    <p th:if="${#lists.isEmpty(orders)}" class="empty">还没有订单，<a th:href="@{/products}">去逛逛商品</a>。</p>
+    <div th:if="${!#lists.isEmpty(orders)}" class="table-wrap"><table><thead><tr><th>订单号</th><th>下单时间</th><th>金额</th><th>状态</th><th>操作</th></tr></thead><tbody>
+    <tr th:each="order : ${orders}"><td th:text="${order.orderNo}"></td><td th:text="${#temporals.format(order.createdAt, 'yyyy-MM-dd HH:mm')}"></td><td th:text="|￥${order.totalAmount}|"></td><td><span class="status" th:text="${order.status.label}"></span></td><td><a th:href="@{/orders/{id}(id=${order.id})}">查看详情</a></td></tr>
+    </tbody></table></div>
+</main>
+</body></html>

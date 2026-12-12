@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>校园文创商城</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<header class="hero"><div class="container"><p class="eyebrow">CAMPUS CULTURE &amp; CREATIVE</p><h1>把校园记忆，带进日常。</h1><p>文具、生活用品与原创文创周边，为课堂和宿舍增添一点校园温度。</p></div></header>
+<main class="container">
+    <form th:action="@{/products}" method="get" class="search-bar">
+        <input name="keyword" th:value="${keyword}" placeholder="搜索商品名称">
+        <select name="category"><option value="">全部分类</option><option th:each="item : ${categories}" th:value="${item}" th:text="${item}" th:selected="${item == category}"></option></select>
+        <button class="button primary" type="submit">查询</button>
+    </form>
+    <div class="section-title"><h2>文创好物</h2><span th:text="|共 ${#lists.size(products)} 件|"></span></div>
+    <p th:if="${#lists.isEmpty(products)}" class="empty">没有找到符合条件的商品。</p>
+    <section class="product-grid">
+        <article class="product-card" th:each="product : ${products}">
+            <a th:href="@{/products/{id}(id=${product.id})}"><img class="product-image" th:src="${product.imageUrl}" th:alt="${product.name}"></a>
+            <div class="product-body"><span class="tag" th:text="${product.category}"></span><h3><a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a></h3><p class="product-desc" th:text="${product.description}"></p><div class="product-bottom"><strong class="price" th:text="|￥${product.price}|"></strong><span th:text="|库存 ${product.stock}|"></span></div></div>
+        </article>
+    </section>
+</main>
+</body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- AI 辅助生成：本文件由 Kimi 辅助编写，纳入人工复核与测试范围。 -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="nav" th:fragment="nav">
+    <a class="brand" th:href="@{/products}">校园文创商城</a>
+    <div class="nav-links">
+        <a th:href="@{/products}">商品</a>
+        <th:block th:if="${sessionUser == null}">
+            <a th:href="@{/login}">登录</a>
+            <a th:href="@{/register}">注册</a>
+        </th:block>
+        <th:block th:if="${sessionUser != null}">
+            <a th:href="@{/cart}">购物车</a>
+            <a th:href="@{/orders}">我的订单</a>
+            <a th:if="${sessionUser.admin}" th:href="@{/admin/products}">管理端</a>
+            <span class="nav-user" th:text="${sessionUser.username}">用户</span>
+            <form th:action="@{/logout}" method="post" class="inline">
+                <button class="link-button" type="submit">注销</button>
+            </form>
+        </th:block>
+    </div>
+</nav>
+<div class="admin-nav" th:fragment="adminNav" role="navigation" aria-label="管理后台">
+    <strong>管理后台</strong>
+    <a th:href="@{/admin/products}">商品管理</a>
+    <a th:href="@{/admin/orders}">订单管理</a>
+    <a th:href="@{/admin/stats}">销售统计</a>
+    <a th:href="@{/admin/users}">客户与日志</a>
+    <a th:href="@{/products}">返回商城</a>
+</div>
+</body>
+</html>
