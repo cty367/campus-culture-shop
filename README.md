@@ -79,6 +79,15 @@ mvn spring-boot:run
 
 访问 `http://localhost:8080`。启用演示数据后，测试账号为 `admin` 和 `student`，口令由上述环境变量决定。
 
+## 在线部署与测试账户
+
+- 公网地址：http://120.25.195.49
+- 管理员：`admin`／`ShopAdmin@2026`
+- 演示顾客：`student`／`ShopStudent@2026`
+- 在线验收顾客：`cloudtest2026`／`CloudTest@2026`
+
+网站已部署到阿里云 ECS（Ubuntu 24.04），使用 Nginx 反向代理、MySQL 8.0 和 systemd 开机启动。上述账户仅用于课程测试；数据库密码、服务器登录密码和 SMTP 授权码不公开。详细步骤见 `docs/02_云服务器申请与部署.md`。
+
 ## 测试与打包
 
 ```powershell
