@@ -45,7 +45,6 @@ public class OrderService {
                 : orderRepository.findByStatusOrderByCreatedAtDesc(status);
     }
 
-    // AI 辅助生成：下单、扣库存和清空购物车位于同一事务，任一失败则整体回滚。
     @Transactional
     public ShopOrder checkout(User user, String receiverName, String receiverPhone, String address) {
         if (receiverName == null || receiverName.isBlank()

@@ -17,7 +17,6 @@ public class MailService {
         this.from = from;
     }
 
-    // AI 辅助生成：SMTP 发货通知；授权码只从环境变量读取。
     public void sendShippingEmail(ShopOrder order) {
         if (from == null || from.isBlank()) {
             throw new IllegalStateException("尚未配置发件邮箱，请先设置 MAIL_FROM 和 MAIL_USERNAME");

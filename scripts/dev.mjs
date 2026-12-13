@@ -1,4 +1,3 @@
-// AI 辅助生成：Kimi Work 本地预览启动器，转发 host/port 给 Spring Boot。
 import { spawn } from 'node:child_process';
 
 const args = process.argv.slice(2);

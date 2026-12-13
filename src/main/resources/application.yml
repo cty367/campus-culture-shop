@@ -1,4 +1,3 @@
-# AI 辅助生成：配置项需由负责人按实际环境复核，真实密钥不得写入本文件。
 spring:
   application:
     name: campus-culture-shop

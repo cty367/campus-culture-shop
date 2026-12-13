@@ -23,7 +23,6 @@ public class AuthService {
         this.logService = logService;
     }
 
-    // AI 辅助生成：注册校验与 BCrypt 密码哈希，需结合测试复核边界条件。
     @Transactional
     public User register(String username, String email, String password, String confirmPassword) {
         String name = username == null ? "" : username.trim();

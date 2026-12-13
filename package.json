@@ -2,7 +2,7 @@
   "name": "campus-culture-shop-preview",
   "private": true,
   "version": "1.0.0",
-  "description": "Kimi Work preview launcher for the Spring Boot application",
+  "description": "Local preview launcher for the Spring Boot application",
   "scripts": {
     "dev": "node scripts/dev.mjs"
   }
