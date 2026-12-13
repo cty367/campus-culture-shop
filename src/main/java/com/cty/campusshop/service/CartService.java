@@ -33,6 +33,7 @@ public class CartService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
+    // AI 生成：购物车商品合并、数量累加和库存上限校验逻辑。
     @Transactional
     public void add(User user, Long productId, int quantity) {
         if (quantity < 1) {

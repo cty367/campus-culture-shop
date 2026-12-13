@@ -19,6 +19,7 @@ public class StatsService {
         this.orderRepository = orderRepository;
     }
 
+    // AI 生成：按有效订单汇总销售额、商品销量和每日销售数据。
     @Transactional(readOnly = true)
     public SalesStats buildStats() {
         List<ShopOrder> orders = orderRepository.findByStatusInOrderByPaidAtDesc(

@@ -45,6 +45,7 @@ public class OrderService {
                 : orderRepository.findByStatusOrderByCreatedAtDesc(status);
     }
 
+    // AI 生成：提交订单时的收货信息校验、库存扣减、金额计算和购物车清理逻辑。
     @Transactional
     public ShopOrder checkout(User user, String receiverName, String receiverPhone, String address) {
         if (receiverName == null || receiverName.isBlank()

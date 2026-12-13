@@ -17,6 +17,7 @@ public class MailService {
         this.from = from;
     }
 
+    // AI 生成：发货邮件内容组装及发送失败处理逻辑。
     public void sendShippingEmail(ShopOrder order) {
         if (from == null || from.isBlank()) {
             throw new IllegalStateException("尚未配置发件邮箱，请先设置 MAIL_FROM 和 MAIL_USERNAME");

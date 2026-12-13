@@ -23,6 +23,7 @@ public class AuthService {
         this.logService = logService;
     }
 
+    // AI 生成：注册信息校验、密码加密和顾客账号保存逻辑。
     @Transactional
     public User register(String username, String email, String password, String confirmPassword) {
         String name = username == null ? "" : username.trim();
